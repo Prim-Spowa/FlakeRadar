@@ -1,0 +1,51 @@
+name: FlakeRadar
+description: Relance la suite de tests plusieurs fois et signale les tests instables (Cypress, Jasmine, JUnit).
+author: Ali Guicheri
+branding:
+  icon: radio
+  color: orange
+inputs:
+  command:
+    description: Commande qui lance les tests et produit des rapports JUnit XML.
+    required: true
+  reports:
+    description: Dossiers (ou fichiers) de rapports JUnit XML, séparés par des virgules.
+    required: true
+  runs:
+    description: Nombre d'exécutions (minimum 2).
+    default: "3"
+  fail-on-flaky:
+    description: Faire échouer le job si un test instable est détecté ("true" ou "false").
+    default: "false"
+  working-directory:
+    description: Dossier dans lequel lancer la commande.
+    default: "."
+outputs:
+  report:
+    description: Chemin du rapport JSON généré.
+    value: ${{ steps.run.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - name: Installer et compiler FlakeRadar
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}"
+        npm ci --no-audit --no-fund
+        npm run build
+    - name: Lancer FlakeRadar
+      id: run
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        FR_COMMAND: ${{ inputs.command }}
+        FR_REPORTS: ${{ inputs.reports }}
+        FR_RUNS: ${{ inputs.runs }}
+        FR_FAIL: ${{ inputs.fail-on-flaky }}
+      run: |
+        args=(run --cmd "$FR_COMMAND" --runs "$FR_RUNS" --output "$PWD/flakeradar-report.json" --markdown "$PWD/flakeradar-report.md")
+        IFS=',' read -ra dirs <<< "$FR_REPORTS"
+        for d in "${dirs[@]}"; do args+=(--reports "$(echo "$d" | xargs)"); done
+        [ "$FR_FAIL" = "true" ] && args+=(--fail-on-flaky)
+        echo "report=$PWD/flakeradar-report.json" >> "$GITHUB_OUTPUT"
+        node "${{ github.action_path }}/dist/cli.js" "${args[@]}"

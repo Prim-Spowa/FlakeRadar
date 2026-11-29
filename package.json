@@ -1,0 +1,20 @@
+{
+  "name": "flakeradar",
+  "version": "0.1.0",
+  "description": "Détecte les tests instables (flaky) Cypress, Jasmine et JUnit en relançant la suite et en comparant les rapports JUnit XML.",
+  "type": "module",
+  "bin": { "flakeradar": "dist/cli.js" },
+  "files": ["dist", "action.yml", "README.md"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test dist/*.test.js",
+    "start": "node dist/cli.js"
+  },
+  "keywords": ["flaky-tests", "cypress", "jasmine", "junit", "github-actions", "testing"],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

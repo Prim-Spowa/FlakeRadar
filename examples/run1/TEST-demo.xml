@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="demo" tests="4">
+  <testcase classname="CheckoutSpec" name="affiche le total" time="0.1"/>
+  <testcase classname="CheckoutSpec" name="valide le paiement" time="0.4"></testcase>
+  <testcase classname="SearchSpec" name="filtre par prix" time="0.2"></testcase>
+  <testcase classname="LegacySpec" name="export PDF" time="0.3"><failure message="Expected 3 to be 4">at LegacySpec</failure></testcase>
+  <testcase classname="AdminSpec" name="ignoré" time="0"><skipped/></testcase>
+</testsuite>
