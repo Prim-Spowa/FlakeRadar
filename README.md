@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Logo FlakeRadar" width="96" height="96">
+</p>
+
 # 📡 FlakeRadar
 
 **Détecteur de tests instables (flaky) pour Cypress, Jasmine et JUnit.**
